@@ -24,9 +24,9 @@ spec:
       preferredDuringSchedulingIgnoredDuringExecution:
         - weight: 1
           preference:
-          matchExpressions:
-            - key: disktype
-              operator: In
-              values:
-                - ssd
+            matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                  - ssd
 status: {}
