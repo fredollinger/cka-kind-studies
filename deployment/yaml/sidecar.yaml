@@ -7,7 +7,9 @@ metadata:
 spec:
   containers:
   - command:
-    - shwhile true; do cat /var/log/nginx/error.log; sleep 20; done
+    - sh
+    - -c 
+    - while true; do cat /var/log/nginx/error.log; sleep 20; done
     image: busybox
     name: sidecar
     resources: {}
