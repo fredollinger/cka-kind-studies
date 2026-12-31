@@ -8,11 +8,16 @@ spec:
   containers:
   - command:
     - sh
-    - c
+    - - c
     - echo the app is running! && sleep 3600
     image: busybox
     name: init
     resources: {}
+initContainers:
+  - command
+    - sh
+    - -c 
+    - until nslookup init-svc.default.svc.cluster.local; do echo waiting for svc; sleep 2; done
   dnsPolicy: ClusterFirst
   restartPolicy: Always
 status: {}
