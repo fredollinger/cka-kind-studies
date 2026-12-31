@@ -6,17 +6,19 @@ metadata:
   name: init
 spec:
   containers:
-  - command:
+  - name: init
+    image: busybox:1.28
+    command:
     - sh
-    - - c
+    - -c
     - echo the app is running! && sleep 3600
-    image: busybox
-    name: init
     resources: {}
-initContainers:
-  - command
+  initContainers:
+  - name: wait-for-svc
+    image: busybox:1.28
+    command:
     - sh
-    - -c 
+    - -c
     - until nslookup init-svc.default.svc.cluster.local; do echo waiting for svc; sleep 2; done
   dnsPolicy: ClusterFirst
   restartPolicy: Always
